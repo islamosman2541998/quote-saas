@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Quote SaaS design tokens
+   Built on top of Bootstrap 5.3 native color modes ([data-bs-theme]).
+   Custom component tokens (sidebar/topbar/cards) are defined here so the
+   whole dashboard reacts to a single [data-bs-theme] attribute swap.
+   NOTE: the quotation document/PDF layout never reads these dark tokens —
+   it stays a fixed white professional document by design (spec #22).
+   ========================================================================== */
+
+:root {
+    --app-body-bg: #f4f6f9;
+    --app-sidebar-bg: #ffffff;
+    --app-sidebar-border: #e9ecef;
+    --app-sidebar-link: #495057;
+    --app-sidebar-link-active-bg: #0d6efd;
+    --app-sidebar-link-active-color: #ffffff;
+    --app-topbar-bg: #ffffff;
+    --app-topbar-border: #e9ecef;
+    --app-card-bg: #ffffff;
+    --app-card-border: #edf0f3;
+    --app-card-shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+    --app-muted: #6c757d;
+    --app-empty-icon: #ced4da;
+}
+
+[data-bs-theme='dark'] {
+    --app-body-bg: #12151c;
+    --app-sidebar-bg: #171b24;
+    --app-sidebar-border: #262b36;
+    --app-sidebar-link: #c5cad3;
+    --app-sidebar-link-active-bg: #3b82f6;
+    --app-sidebar-link-active-color: #ffffff;
+    --app-topbar-bg: #171b24;
+    --app-topbar-border: #262b36;
+    --app-card-bg: #1b202a;
+    --app-card-border: #262b36;
+    --app-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --app-muted: #9aa2b1;
+    --app-empty-icon: #3a4150;
+}
+
+body {
+    background-color: var(--app-body-bg);
+    min-height: 100vh;
+}
+
+/* ---- App shell ------------------------------------------------------- */
+
+.app-sidebar {
+    background-color: var(--app-sidebar-bg);
+    border-inline-end: 1px solid var(--app-sidebar-border);
+}
+
+.app-sidebar .nav-link {
+    color: var(--app-sidebar-link);
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.app-sidebar .nav-link.active,
+.app-sidebar .nav-link:hover {
+    background-color: var(--app-sidebar-link-active-bg);
+    color: var(--app-sidebar-link-active-color);
+}
+
+.app-topbar {
+    background-color: var(--app-topbar-bg);
+    border-bottom: 1px solid var(--app-topbar-border);
+}
+
+.app-card {
+    background-color: var(--app-card-bg);
+    border: 1px solid var(--app-card-border);
+    border-radius: 0.85rem;
+    box-shadow: var(--app-card-shadow);
+}
+
+.app-stat-card .stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.app-stat-card .stat-label {
+    color: var(--app-muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.app-stat-card > .d-flex > div:last-child {
+    min-width: 0;
+}
+
+.text-muted-app {
+    color: var(--app-muted) !important;
+}
+
+/* ---- Empty states ------------------------------------------------------ */
+
+.app-empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+}
+
+.app-empty-state i {
+    font-size: 3rem;
+    color: var(--app-empty-icon);
+}
+
+/* ---- Auth pages --------------------------------------------------------- */
+
+.auth-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--app-body-bg);
+}
+
+/* ---- Utilities ----------------------------------------------------------- */
+
+.no-print {
+    display: initial;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Toastr / SweetAlert2 inherit color-scheme automatically in dark mode
+   via prefers-color-scheme fallback rules layered below. */
+[data-bs-theme='dark'] .swal2-popup {
+    background: var(--app-card-bg);
+    color: #e7e9ee;
+}
+
+[data-bs-theme='dark'] #toast-container > div {
+    box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+}
